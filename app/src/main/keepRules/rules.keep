@@ -1,0 +1,19 @@
+# R8 rules for InvestmentTracker release obfuscation
+
+-repackageclasses 'o'
+-allowaccessmodification
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+
+# Keep enum valueOf/values used by local JSON serialization
+-keepclassmembers enum dev.arya.investmenttracker.domain.model.AssetType {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+
+# Strip verbose logging in release
+-assumenosideeffects class android.util.Log {
+    public static boolean isLoggable(java.lang.String, int);
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+}
